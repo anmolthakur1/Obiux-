@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Obiux — Premium Web Audio Player by Obi Enterprises" />
+  <meta name="theme-color" content="#0A0A0F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Obiux" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Obiux — Premium Audio Player</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════ SPLASH SCREEN ══════════════════════════════════════ -->
+  <div id="splash" class="splash" aria-hidden="true">
+    <div class="splash__inner">
+      <div class="splash__logo-wrap">
+        <svg class="splash__icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="32" cy="32" r="18" stroke="currentColor" stroke-width="1"/>
+          <circle cx="32" cy="32" r="4" fill="currentColor"/>
+          <path d="M32 14 A18 18 0 0 1 50 32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M26 8 L28 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M36 8 L34 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div class="splash__wordmark">
+          <span class="splash__brand">OBIUX</span>
+          <span class="splash__sub">by Obi Enterprises</span>
+        </div>
+      </div>
+      <div class="splash__bar">
+        <div class="splash__bar-fill"></div>
+      </div>
+      <p class="splash__tagline">Premium Audio. Reimagined.</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════ APP ROOT ══════════════════════════════════════ -->
+  <div id="app" class="app" role="application" aria-label="Obiux Audio Player">
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar" role="navigation" aria-label="Library navigation">
+      <div class="sidebar__head">
+        <div class="sidebar__logo">
+          <svg class="logo-icon" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="32" cy="32" r="18" stroke="currentColor" stroke-width="1"/>
+            <circle cx="32" cy="32" r="4" fill="currentColor"/>
+            <path d="M32 14 A18 18 0 0 1 50 32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="logo-text">OBIUX</span>
+        </div>
+        <button class="sidebar__close btn-icon" id="sidebarClose" aria-label="Close sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar__search">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="Search tracks, artists…" aria-label="Search music library" autocomplete="off" />
+          <button class="search-clear" id="searchClear" aria-label="Clear search" style="display:none">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav">
+        <button class="nav-item active" data-view="library" aria-label="Library">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18V6a1 1 0 0 1 1-1h4l2 3h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/></svg>
+          <span>Library</span>
+        </button>
+        <button class="nav-item" data-view="playlists" aria-label="Playlists">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span>Playlists</span>
+        </button>
+        <button class="nav-item" data-view="history" aria-label="History">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="12 8 12 12 14 14"/><path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"/></svg>
+          <span>History</span>
+        </button>
+        <button class="nav-item" data-view="about" aria-label="About">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>About</span>
+        </button>
+      </nav>
+
+      <div class="sidebar__playlists" id="sidebarPlaylists">
+        <div class="sidebar__section-head">
+          <span>PLAYLISTS</span>
+          <button class="btn-icon-sm" id="createPlaylistBtn" aria-label="Create playlist">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+        </div>
+        <ul class="playlist-nav" id="playlistNav" role="list"></ul>
+      </div>
+
+      <div class="sidebar__footer">
+        <button class="btn-icon-sm theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <span class="sidebar__version">v1.0.0</span>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main" id="mainContent" role="main">
+
+      <!-- MOBILE TOPBAR -->
+      <div class="topbar">
+        <button class="btn-icon" id="menuToggle" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <span class="topbar__title" id="topbarTitle">Library</span>
+        <div class="topbar__actions">
+          <button class="btn-icon" id="uploadBtnMobile" aria-label="Upload music">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ─── VIEW: LIBRARY ─── -->
+      <div class="view" id="view-library" data-view="library">
+        <div class="view__header">
+          <div class="view__header-left">
+            <h1 class="view__title">Music Library</h1>
+            <span class="view__count" id="libraryCount">0 tracks</span>
+          </div>
+          <div class="view__header-right">
+            <div class="sort-control">
+              <select id="sortSelect" class="select-styled" aria-label="Sort tracks">
+                <option value="added">Date Added</option>
+                <option value="title">Title A–Z</option>
+                <option value="artist">Artist A–Z</option>
+                <option value="duration">Duration</option>
+              </select>
+            </div>
+            <button class="btn-primary" id="uploadBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Add Music
+            </button>
+            <button class="btn-outline" id="urlImportBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              URL
+            </button>
+          </div>
+        </div>
+
+        <!-- Drop Zone -->
+        <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="Drop audio files here">
+          <div class="drop-zone__inner" id="dropZoneInner">
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="32" cy="32" r="28"/>
+              <path d="M32 20v16M24 28l8-8 8 8"/>
+              <path d="M20 42h24"/>
+            </svg>
+            <p class="drop-zone__title">Drop audio files here</p>
+            <p class="drop-zone__sub">MP3, WAV, FLAC, OGG, AAC supported</p>
+          </div>
+        </div>
+
+        <!-- Track List -->
+        <div class="track-list-wrap">
+          <div class="track-list-header">
+            <span class="col-num">#</span>
+            <span class="col-title">TITLE</span>
+            <span class="col-artist">ARTIST</span>
+            <span class="col-album">ALBUM</span>
+            <span class="col-dur">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+          </div>
+          <ul class="track-list" id="trackList" role="list" aria-label="Music library"></ul>
+          <div class="track-list-empty" id="libraryEmpty">
+            <p>Your library is empty.</p>
+            <p>Upload audio files or add a URL to get started.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── VIEW: PLAYLISTS ─── -->
+      <div class="view hidden" id="view-playlists" data-view="playlists">
+        <div class="view__header">
+          <div class="view__header-left">
+            <h1 class="view__title">Playlists</h1>
+          </div>
+          <div class="view__header-right">
+            <button class="btn-primary" id="createPlaylistBtn2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              New Playlist
+            </button>
+          </div>
+        </div>
+        <div class="playlist-grid" id="playlistGrid"></div>
+        <div class="track-list-empty" id="playlistsEmpty" style="display:none">
+          <p>No playlists yet.</p>
+          <p>Create one to organise your music.</p>
+        </div>
+
+        <!-- Playlist Detail -->
+        <div class="playlist-detail hidden" id="playlistDetail">
+          <div class="playlist-detail__header">
+            <button class="btn-back" id="backToPlaylists">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+              Playlists
+            </button>
+            <div class="playlist-detail__info">
+              <div class="playlist-detail__art" id="playlistDetailArt">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              </div>
+              <div class="playlist-detail__meta">
+                <h2 class="playlist-detail__name" id="playlistDetailName" contenteditable="true" spellcheck="false"></h2>
+                <p class="playlist-detail__count" id="playlistDetailCount"></p>
+                <div class="playlist-detail__actions">
+                  <button class="btn-primary btn-sm" id="playPlaylistBtn">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    Play All
+                  </button>
+                  <button class="btn-outline btn-sm" id="shufflePlaylistBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+                    Shuffle
+                  </button>
+                  <button class="btn-danger btn-sm" id="deletePlaylistBtn">Delete</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ul class="track-list" id="playlistTrackList" role="list"></ul>
+        </div>
+      </div>
+
+      <!-- ─── VIEW: HISTORY ─── -->
+      <div class="view hidden" id="view-history" data-view="history">
+        <div class="view__header">
+          <div class="view__header-left">
+            <h1 class="view__title">Play History</h1>
+          </div>
+          <div class="view__header-right">
+            <button class="btn-outline btn-sm" id="clearHistoryBtn">Clear History</button>
+          </div>
+        </div>
+        <ul class="track-list" id="historyList" role="list"></ul>
+        <div class="track-list-empty" id="historyEmpty">
+          <p>No history yet.</p>
+          <p>Start playing music to see it here.</p>
+        </div>
+      </div>
+
+      <!-- ─── VIEW: ABOUT ─── -->
+      <div class="view hidden" id="view-about" data-view="about">
+        <div class="about-page">
+          <div class="about-hero">
+            <svg class="about-logo" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="30" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="32" cy="32" r="18" stroke="currentColor" stroke-width="1"/>
+              <circle cx="32" cy="32" r="4" fill="currentColor"/>
+              <path d="M32 14 A18 18 0 0 1 50 32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M26 8 L28 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M36 8 L34 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <h1 class="about-brand">OBIUX</h1>
+            <p class="about-byline">by Obi Enterprises</p>
+            <p class="about-tagline">Premium Audio. Reimagined.</p>
+          </div>
+          <div class="about-content">
+            <div class="about-card">
+              <h3>What is Obiux?</h3>
+              <p>Obiux is a premium, production-grade web audio player crafted by Obi Enterprises. Built with pure HTML5, CSS3, and vanilla JavaScript, it delivers a fast, elegant, and powerful music listening experience — directly in your browser, with no installation required.</p>
+            </div>
+            <div class="about-card">
+              <h3>Key Features</h3>
+              <ul class="about-list">
+                <li>Multi-format playback: MP3, WAV, FLAC, OGG, AAC</li>
+                <li>Web Audio API equalizer &amp; visualizer</li>
+                <li>Smart playlist management with drag-and-drop</li>
+                <li>Persistent storage — remembers your preferences</li>
+                <li>Progressive Web App — install on any device</li>
+                <li>Media Session API — control from lock screen</li>
+                <li>Full keyboard navigation &amp; accessibility</li>
+                <li>Sleep timer, mini player, playback speed control</li>
+              </ul>
+            </div>
+            <div class="about-card">
+              <h3>Keyboard Shortcuts</h3>
+              <div class="shortcuts-grid">
+                <div class="shortcut"><kbd>Space</kbd><span>Play / Pause</span></div>
+                <div class="shortcut"><kbd>←</kbd><span>Previous Track</span></div>
+                <div class="shortcut"><kbd>→</kbd><span>Next Track</span></div>
+                <div class="shortcut"><kbd>↑</kbd><span>Volume Up</span></div>
+                <div class="shortcut"><kbd>↓</kbd><span>Volume Down</span></div>
+                <div class="shortcut"><kbd>M</kbd><span>Mute Toggle</span></div>
+                <div class="shortcut"><kbd>S</kbd><span>Shuffle</span></div>
+                <div class="shortcut"><kbd>R</kbd><span>Repeat Mode</span></div>
+                <div class="shortcut"><kbd>L</kbd><span>Like Track</span></div>
+                <div class="shortcut"><kbd>F</kbd><span>Fullscreen / Mini</span></div>
+              </div>
+            </div>
+            <div class="about-card">
+              <h3>About Obi Enterprises</h3>
+              <p>Obi Enterprises is dedicated to building beautiful, high-performance software experiences. Obiux represents our commitment to crafting tools that are both technically excellent and aesthetically exceptional.</p>
+              <p class="about-version">Obiux v1.0.0 &nbsp;·&nbsp; © 2024 Obi Enterprises. All rights reserved.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- NOW PLAYING PANEL -->
+    <aside class="now-playing" id="nowPlaying" aria-label="Now playing">
+      <div class="now-playing__art-wrap">
+        <div class="now-playing__art" id="nowPlayingArt">
+          <div class="art-placeholder" id="artPlaceholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </div>
+          <img id="artImage" class="art-image" src="" alt="Album art" style="display:none" />
+          <div class="art-spin-disc" id="artSpinDisc">
+            <div class="disc-ring disc-ring--1"></div>
+            <div class="disc-ring disc-ring--2"></div>
+            <div class="disc-center"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visualizer Canvas -->
+      <canvas id="visualizerCanvas" class="visualizer" aria-hidden="true"></canvas>
+
+      <div class="now-playing__meta">
+        <div class="now-playing__title-row">
+          <div class="now-playing__title-text">
+            <p class="np-title" id="npTitle">No track playing</p>
+            <p class="np-artist" id="npArtist">Select a song to begin</p>
+          </div>
+          <button class="btn-icon like-btn" id="likeBtn" aria-label="Like track" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- EQ Panel -->
+      <div class="eq-panel" id="eqPanel">
+        <div class="eq-panel__header">
+          <span class="eq-label">EQUALIZER</span>
+          <div class="eq-presets">
+            <select id="eqPreset" class="select-styled select-styled--sm" aria-label="EQ Preset">
+              <option value="flat">Flat</option>
+              <option value="bass">Bass Boost</option>
+              <option value="vocal">Vocal</option>
+              <option value="treble">Treble Boost</option>
+              <option value="classical">Classical</option>
+              <option value="electronic">Electronic</option>
+              <option value="rock">Rock</option>
+              <option value="jazz">Jazz</option>
+            </select>
+          </div>
+        </div>
+        <div class="eq-bands" id="eqBands">
+          <!-- bands injected by JS -->
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- BOTTOM PLAYER BAR -->
+  <div class="player-bar" id="playerBar" role="region" aria-label="Playback controls">
+    <div class="player-bar__track">
+      <div class="track-art-mini" id="miniArt">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <img id="miniArtImg" src="" alt="" style="display:none"/>
+      </div>
+      <div class="track-meta-mini">
+        <p class="track-title-mini" id="miniTitle">No track selected</p>
+        <p class="track-artist-mini" id="miniArtist">—</p>
+      </div>
+      <button class="btn-icon like-btn-mini" id="likeBtnMini" aria-label="Like">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+    </div>
+
+    <div class="player-bar__center">
+      <div class="player-controls">
+        <button class="ctrl-btn" id="shuffleBtn" aria-label="Shuffle" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+        </button>
+        <button class="ctrl-btn ctrl-btn--lg" id="prevBtn" aria-label="Previous track">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <button class="ctrl-btn ctrl-btn--play" id="playPauseBtn" aria-label="Play">
+          <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <svg class="icon-pause hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </button>
+        <button class="ctrl-btn ctrl-btn--lg" id="nextBtn" aria-label="Next track">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2"/></svg>
+        </button>
+        <button class="ctrl-btn" id="repeatBtn" aria-label="Repeat" data-mode="none">
+          <svg class="icon-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          <span class="repeat-one-badge hidden">1</span>
+        </button>
+      </div>
+
+      <div class="seek-bar-wrap">
+        <span class="time-current" id="timeCurrent">0:00</span>
+        <div class="seek-bar" id="seekBar" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+          <div class="seek-bar__bg"></div>
+          <div class="seek-bar__fill" id="seekFill"></div>
+          <div class="seek-bar__thumb" id="seekThumb"></div>
+        </div>
+        <span class="time-total" id="timeTotal">0:00</span>
+      </div>
+    </div>
+
+    <div class="player-bar__right">
+      <button class="ctrl-btn ctrl-btn--sm" id="eqToggleBtn" aria-label="Equalizer" title="Equalizer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+      </button>
+
+      <div class="volume-control">
+        <button class="ctrl-btn ctrl-btn--sm" id="muteBtn" aria-label="Mute">
+          <svg class="icon-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <svg class="icon-mute hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+        <div class="vol-bar" id="volBar" role="slider" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" tabindex="0">
+          <div class="vol-bar__bg"></div>
+          <div class="vol-bar__fill" id="volFill" style="width:80%"></div>
+          <div class="vol-bar__thumb"></div>
+        </div>
+      </div>
+
+      <div class="speed-control">
+        <button class="ctrl-btn ctrl-btn--sm speed-btn" id="speedBtn" aria-label="Playback speed" title="Speed">
+          <span id="speedLabel">1×</span>
+        </button>
+        <div class="speed-popup" id="speedPopup" aria-hidden="true">
+          <button class="speed-opt" data-speed="0.5">0.5×</button>
+          <button class="speed-opt" data-speed="0.75">0.75×</button>
+          <button class="speed-opt active" data-speed="1">1×</button>
+          <button class="speed-opt" data-speed="1.25">1.25×</button>
+          <button class="speed-opt" data-speed="1.5">1.5×</button>
+          <button class="speed-opt" data-speed="2">2×</button>
+        </div>
+      </div>
+
+      <button class="ctrl-btn ctrl-btn--sm" id="sleepBtn" aria-label="Sleep timer" title="Sleep Timer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+
+      <button class="ctrl-btn ctrl-btn--sm" id="miniPlayerBtn" aria-label="Mini player" title="Mini Player">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- MINI PLAYER -->
+  <div class="mini-player hidden" id="miniPlayer" role="region" aria-label="Mini player">
+    <div class="mini-player__art">
+      <img id="miniPlayerArt" src="" alt="" />
+    </div>
+    <div class="mini-player__meta">
+      <p class="mini-player__title" id="miniPlayerTitle">—</p>
+      <p class="mini-player__artist" id="miniPlayerArtist">—</p>
+    </div>
+    <div class="mini-player__controls">
+      <button class="ctrl-btn" id="miniPrevBtn" aria-label="Previous">
+        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <button class="ctrl-btn ctrl-btn--play ctrl-btn--play-sm" id="miniPlayBtn" aria-label="Play/Pause">
+        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <svg class="icon-pause hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+      </button>
+      <button class="ctrl-btn" id="miniNextBtn" aria-label="Next">
+        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+    <button class="mini-player__expand" id="miniExpand" aria-label="Expand player">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+    </button>
+  </div>
+
+  <!-- MODALS -->
+  <div class="modal-overlay hidden" id="modalOverlay" aria-hidden="true">
+
+    <!-- URL Import Modal -->
+    <div class="modal" id="urlModal" role="dialog" aria-modal="true" aria-labelledby="urlModalTitle">
+      <div class="modal__head">
+        <h2 id="urlModalTitle">Import from URL</h2>
+        <button class="btn-icon modal__close" data-modal="urlModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <p class="modal__desc">Enter a direct link to an audio file (MP3, WAV, OGG, etc.)</p>
+        <input type="url" id="urlInput" class="input-field" placeholder="https://example.com/song.mp3" aria-label="Audio URL" />
+        <input type="text" id="urlTitle" class="input-field" placeholder="Track title (optional)" />
+        <input type="text" id="urlArtist" class="input-field" placeholder="Artist (optional)" />
+      </div>
+      <div class="modal__footer">
+        <button class="btn-outline" data-modal="urlModal">Cancel</button>
+        <button class="btn-primary" id="urlImportConfirm">Import</button>
+      </div>
+    </div>
+
+    <!-- Create Playlist Modal -->
+    <div class="modal hidden" id="createPlaylistModal" role="dialog" aria-modal="true" aria-labelledby="createPlaylistTitle">
+      <div class="modal__head">
+        <h2 id="createPlaylistTitle">New Playlist</h2>
+        <button class="btn-icon modal__close" data-modal="createPlaylistModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <input type="text" id="playlistNameInput" class="input-field" placeholder="Playlist name…" aria-label="Playlist name" />
+      </div>
+      <div class="modal__footer">
+        <button class="btn-outline" data-modal="createPlaylistModal">Cancel</button>
+        <button class="btn-primary" id="createPlaylistConfirm">Create</button>
+      </div>
+    </div>
+
+    <!-- Sleep Timer Modal -->
+    <div class="modal hidden" id="sleepModal" role="dialog" aria-modal="true" aria-labelledby="sleepModalTitle">
+      <div class="modal__head">
+        <h2 id="sleepModalTitle">Sleep Timer</h2>
+        <button class="btn-icon modal__close" data-modal="sleepModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <p class="modal__desc">Playback will stop after the selected time.</p>
+        <div class="sleep-options">
+          <button class="sleep-opt" data-mins="5">5 min</button>
+          <button class="sleep-opt" data-mins="10">10 min</button>
+          <button class="sleep-opt" data-mins="15">15 min</button>
+          <button class="sleep-opt" data-mins="30">30 min</button>
+          <button class="sleep-opt" data-mins="45">45 min</button>
+          <button class="sleep-opt" data-mins="60">60 min</button>
+        </div>
+        <div class="sleep-active" id="sleepActive" style="display:none">
+          <p>Timer active: <strong id="sleepCountdown">—</strong></p>
+          <button class="btn-danger btn-sm" id="cancelSleep">Cancel Timer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add to Playlist Modal -->
+    <div class="modal hidden" id="addToPlaylistModal" role="dialog" aria-modal="true" aria-labelledby="addToPlaylistTitle">
+      <div class="modal__head">
+        <h2 id="addToPlaylistTitle">Add to Playlist</h2>
+        <button class="btn-icon modal__close" data-modal="addToPlaylistModal" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <ul class="playlist-pick-list" id="playlistPickList"></ul>
+        <button class="btn-outline" id="createFromAdd">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          New Playlist
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- HIDDEN FILE INPUT -->
+  <input type="file" id="fileInput" multiple accept=".mp3,.wav,.flac,.ogg,.aac,.m4a,audio/*" aria-hidden="true" style="display:none" />
+
+  <!-- HIDDEN AUDIO ELEMENT -->
+  <audio id="audioPlayer" preload="metadata" crossorigin="anonymous"></audio>
+
+  <!-- JS MODULES -->
+  <script src="js/storage.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/equalizer.js"></script>
+  <script src="js/visualizer.js"></script>
+  <script src="js/playlist.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
